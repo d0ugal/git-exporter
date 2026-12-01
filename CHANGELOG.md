@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.41](https://github.com/d0ugal/git-exporter/compare/v0.3.40...v0.3.41) (2026-12-01)
+
+
+### Bug Fixes
+
+* update google.golang.org/genproto/googleapis/api digest to 828f6ef ([#707](https://github.com/d0ugal/git-exporter/issues/707)) ([411ea25](https://github.com/d0ugal/git-exporter/commit/411ea25be11044b035a293c75b409256d0ece4e2))
+* update google.golang.org/genproto/googleapis/rpc digest to 828f6ef ([#708](https://github.com/d0ugal/git-exporter/issues/708)) ([35b0883](https://github.com/d0ugal/git-exporter/commit/35b0883f0e4af9559955adba449f870fbd9167ae))
+
 ## [0.3.40](https://github.com/d0ugal/git-exporter/compare/v0.3.39...v0.3.40) (2026-11-24)
 
 
