@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.42](https://github.com/d0ugal/git-exporter/compare/v0.3.41...v0.3.42) (2026-12-03)
+
+
+### Bug Fixes
+
+* update google.golang.org/genproto/googleapis/api digest to 22e8acf ([#715](https://github.com/d0ugal/git-exporter/issues/715)) ([722de39](https://github.com/d0ugal/git-exporter/commit/722de39237d5ea47994ba6c640355f1d75660146))
+* update google.golang.org/genproto/googleapis/api digest to 28d205f ([#710](https://github.com/d0ugal/git-exporter/issues/710)) ([c32739a](https://github.com/d0ugal/git-exporter/commit/c32739a0a0afc9efe6ff83658049e1a37a6d74cf))
+* update google.golang.org/genproto/googleapis/rpc digest to 22e8acf ([#716](https://github.com/d0ugal/git-exporter/issues/716)) ([69f0e95](https://github.com/d0ugal/git-exporter/commit/69f0e95d8e238e978d66480d8c81f2dc9e5149b6))
+* update google.golang.org/genproto/googleapis/rpc digest to 28d205f ([#711](https://github.com/d0ugal/git-exporter/issues/711)) ([ec42d18](https://github.com/d0ugal/git-exporter/commit/ec42d186f4ab0829214ba729e2a64637baa75c21))
+* update module github.com/go-git/go-git/v5 to v5.19.4 ([#713](https://github.com/d0ugal/git-exporter/issues/713)) ([25cb2ff](https://github.com/d0ugal/git-exporter/commit/25cb2ff425c09f2c36379b800aca98fbcc67e865))
+* update module github.com/pjbgf/sha1cd to v0.8.0 ([#714](https://github.com/d0ugal/git-exporter/issues/714)) ([a001a8f](https://github.com/d0ugal/git-exporter/commit/a001a8f4160615d99fc8eae056861795787095d8))
+
 ## [0.3.41](https://github.com/d0ugal/git-exporter/compare/v0.3.40...v0.3.41) (2026-12-01)
 
 
