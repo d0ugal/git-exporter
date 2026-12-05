@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.44](https://github.com/d0ugal/git-exporter/compare/v0.3.43...v0.3.44) (2026-12-05)
+
+
+### Bug Fixes
+
+* update module golang.org/x/crypto to v0.60.0 ([#721](https://github.com/d0ugal/git-exporter/issues/721)) ([3af3666](https://github.com/d0ugal/git-exporter/commit/3af3666c4bcadeacfd8adecf64c1f3a1e52b92e1))
+
 ## [0.3.43](https://github.com/d0ugal/git-exporter/compare/v0.3.42...v0.3.43) (2026-12-04)
 
 
