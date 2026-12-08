@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.44](https://github.com/d0ugal/git-exporter/compare/v0.3.43...v0.3.44) (2026-12-07)
+
+
+### Bug Fixes
+
+* update module golang.org/x/crypto to v0.60.0 ([#721](https://github.com/d0ugal/git-exporter/issues/721)) ([3af3666](https://github.com/d0ugal/git-exporter/commit/3af3666c4bcadeacfd8adecf64c1f3a1e52b92e1))
+* update opentelemetry-go-contrib monorepo to v0.73.0 ([#723](https://github.com/d0ugal/git-exporter/issues/723)) ([0d26739](https://github.com/d0ugal/git-exporter/commit/0d2673946e47b09c89cfb294862004132b37edc9))
+
 ## [0.3.43](https://github.com/d0ugal/git-exporter/compare/v0.3.42...v0.3.43) (2026-12-04)
 
 
