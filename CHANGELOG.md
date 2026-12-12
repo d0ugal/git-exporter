@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.3.45](https://github.com/d0ugal/git-exporter/compare/v0.3.44...v0.3.45) (2026-12-12)
+
+
+### Bug Fixes
+
+* update google.golang.org/genproto/googleapis/api digest to ec42e8b ([#728](https://github.com/d0ugal/git-exporter/issues/728)) ([c9f5f08](https://github.com/d0ugal/git-exporter/commit/c9f5f08693dd307c3998d9f1ad0ceb232147911c))
+* update google.golang.org/genproto/googleapis/rpc digest to ec42e8b ([#729](https://github.com/d0ugal/git-exporter/issues/729)) ([d651a9d](https://github.com/d0ugal/git-exporter/commit/d651a9d009987d21cf881676188e34096957fa62))
+* update module github.com/bytedance/sonic to v1.16.0 ([#725](https://github.com/d0ugal/git-exporter/issues/725)) ([568d4f0](https://github.com/d0ugal/git-exporter/commit/568d4f099c48e6676d2ce954eea9162ab8b02dc9))
+* update module go.mongodb.org/mongo-driver/v2 to v2.10.2 ([#734](https://github.com/d0ugal/git-exporter/issues/734)) ([ec0f241](https://github.com/d0ugal/git-exporter/commit/ec0f241c7314578e5f4795c059e1fcc86858f57a))
+* update module go.mongodb.org/mongo-driver/v2 to v2.11.0 ([#737](https://github.com/d0ugal/git-exporter/issues/737)) ([bfe2143](https://github.com/d0ugal/git-exporter/commit/bfe2143c7707f685be08f26f4c5fc5adf641b934))
+* update module go.opentelemetry.io/proto/otlp to v1.12.0 ([#738](https://github.com/d0ugal/git-exporter/issues/738)) ([f7bbce9](https://github.com/d0ugal/git-exporter/commit/f7bbce912fb06c5ddccc1cf4bc770efb4369a5ef))
+* update module golang.org/x/arch to v0.34.0 ([#739](https://github.com/d0ugal/git-exporter/issues/739)) ([4c58a57](https://github.com/d0ugal/git-exporter/commit/4c58a5730151f9dfc9b4e352f0de93bd84a526f9))
+* update module golang.org/x/crypto to v0.61.0 ([#741](https://github.com/d0ugal/git-exporter/issues/741)) ([80d2647](https://github.com/d0ugal/git-exporter/commit/80d2647d03957fbd09beb73841823750ca3e32d3))
+* update module golang.org/x/net to v0.64.0 ([#731](https://github.com/d0ugal/git-exporter/issues/731)) ([1b2261b](https://github.com/d0ugal/git-exporter/commit/1b2261ba8faf131173263bf681e61187b45947a7))
+* update module golang.org/x/net to v0.65.0 ([#742](https://github.com/d0ugal/git-exporter/issues/742)) ([4c21680](https://github.com/d0ugal/git-exporter/commit/4c216806f7f5d2f0245a00816df6ddda9621c972))
+* update module google.golang.org/grpc to v1.85.1 ([#735](https://github.com/d0ugal/git-exporter/issues/735)) ([c803b01](https://github.com/d0ugal/git-exporter/commit/c803b01339e36670cd45093b1944c8fb8391aa66))
+* update module google.golang.org/grpc to v1.86.0 ([#744](https://github.com/d0ugal/git-exporter/issues/744)) ([c0a6ef5](https://github.com/d0ugal/git-exporter/commit/c0a6ef5b8c3eb80a67fe316f8d6dd4489c501e21))
+
 ## [0.3.44](https://github.com/d0ugal/git-exporter/compare/v0.3.43...v0.3.44) (2026-12-07)
 
 
