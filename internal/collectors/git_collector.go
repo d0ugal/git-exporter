@@ -2,6 +2,7 @@ package collectors
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"log/slog"
 	"os"
@@ -228,7 +229,7 @@ func (gc *GitCollector) collectRepositoryMetrics(ctx context.Context, repo confi
 	}).Set(float64(behind))
 
 	// Check if repository is dirty
-	isDirty, err := gc.isDirty(r)
+	isDirty, err := gc.isDirty(ctx, repo.Path)
 	if err != nil {
 		slog.Error("Failed to check if repository is dirty",
 			"repository", repo.Name,
@@ -336,20 +337,27 @@ func (gc *GitCollector) getCurrentBranch(r *git.Repository) (string, error) {
 	return branchName, nil
 }
 
-func (gc *GitCollector) isDirty(r *git.Repository) (bool, error) {
-	// Use go-git Worktree to check if repository is dirty
-	worktree, err := r.Worktree()
+// isDirty reports whether the repository has uncommitted or untracked changes.
+// It shells out to git rather than using go-git's Worktree.Status, which also
+// walks ignored directories and can use hundreds of MiB on large worktrees.
+func (gc *GitCollector) isDirty(ctx context.Context, repoPath string) (bool, error) {
+	// --no-optional-locks stops status from writing to the index, so it does not
+	// contend with other git processes using the repository.
+	cmd := exec.CommandContext(ctx, "git", "--no-optional-locks", "-C", repoPath, //#nosec G204
+		"status", "--porcelain", "--untracked-files=normal")
+
+	out, err := cmd.Output()
 	if err != nil {
-		return false, fmt.Errorf("failed to get worktree: %w", err)
+		var exitErr *exec.ExitError
+		if errors.As(err, &exitErr) {
+			return false, fmt.Errorf("git status: %w: %s", err, strings.TrimSpace(string(exitErr.Stderr)))
+		}
+
+		return false, fmt.Errorf("git status: %w", err)
 	}
 
-	status, err := worktree.Status()
-	if err != nil {
-		return false, fmt.Errorf("failed to get worktree status: %w", err)
-	}
-
-	// If there are any changes, the repository is dirty
-	return !status.IsClean(), nil
+	// Any output means there is at least one change
+	return len(out) > 0, nil
 }
 
 func (gc *GitCollector) isRebaseInProgress(repoPath string) bool {
