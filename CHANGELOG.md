@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.46](https://github.com/d0ugal/git-exporter/compare/v0.3.45...v0.3.46) (2026-12-15)
+
+
+### Bug Fixes
+
+* update google.golang.org/genproto/googleapis/api digest to 5f09e1c ([#747](https://github.com/d0ugal/git-exporter/issues/747)) ([1ec10f3](https://github.com/d0ugal/git-exporter/commit/1ec10f375db6ec658eb948469bea0d8611372a0c))
+
 ## [0.3.45](https://github.com/d0ugal/git-exporter/compare/v0.3.44...v0.3.45) (2026-12-13)
 
 
