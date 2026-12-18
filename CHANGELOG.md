@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.47](https://github.com/d0ugal/git-exporter/compare/v0.3.46...v0.3.47) (2026-12-18)
+
+
+### Bug Fixes
+
+* update google.golang.org/genproto/googleapis/rpc digest to 5f09e1c ([#749](https://github.com/d0ugal/git-exporter/issues/749)) ([87b7b56](https://github.com/d0ugal/git-exporter/commit/87b7b56f1a59081f9583912ce5dcdcd9c659764d))
+* update module github.com/gabriel-vasile/mimetype to v1.4.17 ([#761](https://github.com/d0ugal/git-exporter/issues/761)) ([7cda574](https://github.com/d0ugal/git-exporter/commit/7cda574d1908d3b691c312c594f5532a2eea4397))
+* update module github.com/go-git/go-git/v5 to v5.19.5 ([#757](https://github.com/d0ugal/git-exporter/issues/757)) ([75eefdb](https://github.com/d0ugal/git-exporter/commit/75eefdbecb99fdfa48e75fa751668e232a24fbf6))
+* update module github.com/grpc-ecosystem/grpc-gateway/v2 to v2.35.0 ([#759](https://github.com/d0ugal/git-exporter/issues/759)) ([cf78ced](https://github.com/d0ugal/git-exporter/commit/cf78ced4c0ebd8fecff55d82fb8d66591df6ae5a))
+* update module github.com/klauspost/compress to v1.21.0 ([#750](https://github.com/d0ugal/git-exporter/issues/750)) ([79e1fa3](https://github.com/d0ugal/git-exporter/commit/79e1fa3b3fd6104462ad6785e41e0f999a4bb49d))
+* update module golang.org/x/crypto to v0.62.0 ([#752](https://github.com/d0ugal/git-exporter/issues/752)) ([9f24e55](https://github.com/d0ugal/git-exporter/commit/9f24e55c691a76d31cc96171a08a67e7227798af))
+
 ## [0.3.46](https://github.com/d0ugal/git-exporter/compare/v0.3.45...v0.3.46) (2026-12-15)
 
 
