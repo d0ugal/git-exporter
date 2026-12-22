@@ -104,6 +104,12 @@ services:
     restart: unless-stopped
 ```
 
+## Grafana Dashboard
+
+![Git Exporter dashboard](dashboards/git-exporter.png)
+
+An example dashboard is in [`dashboards/git-exporter.json`](dashboards/git-exporter.json). In Grafana, go to **Dashboards > New > Import**, upload the file and choose your Prometheus-compatible data source. The `job` variable is filled in from your scrape configuration.
+
 ## Building
 
 ```bash
