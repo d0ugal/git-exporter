@@ -4,13 +4,16 @@ A Prometheus exporter for Git repository monitoring that exposes metrics about r
 
 ## Metrics
 
-### Git Repository Metrics
-- `git_last_commit_timestamp` - Unix timestamp of the last commit in the repository
-- `git_current_branch` - Current branch name (value is always 1, branch name is in the label)
-- `git_is_dirty` - Whether the repository has uncommitted changes (1 = dirty, 0 = clean)
-- `git_rebase_in_progress` - Whether a rebase operation is in progress (1 = in progress, 0 = not in progress)
-- `git_merge_in_progress` - Whether a merge operation is in progress (1 = in progress, 0 = not in progress)
-- `git_cherry_pick_in_progress` - Whether a cherry-pick operation is in progress (1 = in progress, 0 = not in progress)
+| Metric | Type | Labels | Description |
+| --- | --- | --- | --- |
+| `git_last_commit_timestamp` | gauge | `repository` | Unix timestamp of the last commit in the repository |
+| `git_current_branch` | gauge | `repository`, `branch` | Current branch name (value is always 1, branch name is in the label) |
+| `git_is_dirty` | gauge | `repository` | Whether the repository has uncommitted changes (1 = dirty, 0 = clean) |
+| `git_rebase_in_progress` | gauge | `repository` | Whether a rebase operation is in progress (1 = in progress, 0 = not in progress) |
+| `git_merge_in_progress` | gauge | `repository` | Whether a merge operation is in progress (1 = in progress, 0 = not in progress) |
+| `git_cherry_pick_in_progress` | gauge | `repository` | Whether a cherry-pick operation is in progress (1 = in progress, 0 = not in progress) |
+| `git_ahead_count` | gauge | `repository` | Number of commits ahead of upstream (0 if no upstream configured) |
+| `git_behind_count` | gauge | `repository` | Number of commits behind upstream (0 if no upstream configured) |
 
 ### Endpoints
 - `GET /`: Service information
