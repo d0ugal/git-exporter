@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.48](https://github.com/d0ugal/git-exporter/compare/v0.3.47...v0.3.48) (2026-12-23)
+
+
+### Bug Fixes
+
+* update module github.com/pandatix/go-abnf to v0.6.0 ([#768](https://github.com/d0ugal/git-exporter/issues/768)) ([b2b2a5d](https://github.com/d0ugal/git-exporter/commit/b2b2a5d6291fa00871dc71161c509ce7bb68ee15))
+
 ## [0.3.47](https://github.com/d0ugal/git-exporter/compare/v0.3.46...v0.3.47) (2026-12-22)
 
 
