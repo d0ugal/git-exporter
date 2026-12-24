@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.49](https://github.com/d0ugal/git-exporter/compare/v0.3.48...v0.3.49) (2026-12-24)
+
+
+### Bug Fixes
+
+* update module github.com/cenkalti/backoff/v7 to v7.1.1 ([#774](https://github.com/d0ugal/git-exporter/issues/774)) ([34ce74f](https://github.com/d0ugal/git-exporter/commit/34ce74fb6c3e6bab30709bda1e19a9855dc54961))
+* update module github.com/grafana/pyroscope-go/godeltaprof to v0.1.13 ([#773](https://github.com/d0ugal/git-exporter/issues/773)) ([8e2ab02](https://github.com/d0ugal/git-exporter/commit/8e2ab029cf7b78941fb113d9a2aa5f019bd40fde))
+* update module github.com/prometheus/common to v0.75.0 ([#771](https://github.com/d0ugal/git-exporter/issues/771)) ([a833315](https://github.com/d0ugal/git-exporter/commit/a8333156b0e45df908299400854ad2ad4daaeeb6))
+
 ## [0.3.48](https://github.com/d0ugal/git-exporter/compare/v0.3.47...v0.3.48) (2026-12-23)
 
 
