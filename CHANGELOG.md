@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.50](https://github.com/d0ugal/git-exporter/compare/v0.3.49...v0.3.50) (2026-12-25)
+
+
+### Bug Fixes
+
+* update module github.com/bytedance/gopkg to v0.2.0 ([#775](https://github.com/d0ugal/git-exporter/issues/775)) ([d05f33b](https://github.com/d0ugal/git-exporter/commit/d05f33be7cfad6a5862e2a71fbdf332ce733abae))
+
 ## [0.3.49](https://github.com/d0ugal/git-exporter/compare/v0.3.48...v0.3.49) (2026-12-24)
 
 
