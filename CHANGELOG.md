@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.51](https://github.com/d0ugal/git-exporter/compare/v0.3.50...v0.3.51) (2026-12-26)
+
+
+### Bug Fixes
+
+* update module github.com/cenkalti/backoff/v7 to v7.1.3 ([#777](https://github.com/d0ugal/git-exporter/issues/777)) ([6117bb5](https://github.com/d0ugal/git-exporter/commit/6117bb58e3378bea8119e76afd5410e73631cf71))
+* update module github.com/gin-gonic/gin to v1.13.0 ([#779](https://github.com/d0ugal/git-exporter/issues/779)) ([df1b7c4](https://github.com/d0ugal/git-exporter/commit/df1b7c41c5edcc15cc962220975d445607ed897d))
+
 ## [0.3.50](https://github.com/d0ugal/git-exporter/compare/v0.3.49...v0.3.50) (2026-12-25)
 
 
