@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.52](https://github.com/d0ugal/git-exporter/compare/v0.3.51...v0.3.52) (2026-12-27)
+
+
+### Bug Fixes
+
+* update module dario.cat/mergo to v1.1.0 ([#780](https://github.com/d0ugal/git-exporter/issues/780)) ([1dc58ae](https://github.com/d0ugal/git-exporter/commit/1dc58ae4826aa0bed21ab9afdbc9085376b07671))
+* update module github.com/cenkalti/backoff/v7 to v7.1.4 ([#782](https://github.com/d0ugal/git-exporter/issues/782)) ([494593f](https://github.com/d0ugal/git-exporter/commit/494593f91e676f2441c96646359a8062adaa1d0b))
+
 ## [0.3.51](https://github.com/d0ugal/git-exporter/compare/v0.3.50...v0.3.51) (2026-12-26)
 
 
