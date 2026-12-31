@@ -17,6 +17,7 @@ import (
 	"github.com/d0ugal/promexporter/app"
 	"github.com/d0ugal/promexporter/tracing"
 	"github.com/go-git/go-git/v5"
+	"github.com/go-git/go-git/v5/plumbing"
 	"github.com/prometheus/client_golang/prometheus"
 	"go.opentelemetry.io/otel/attribute"
 )
@@ -152,7 +153,9 @@ func (gc *GitCollector) collectRepositoryMetrics(ctx context.Context, repo confi
 	}
 
 	// Open the repository
-	r, err := git.PlainOpen(repo.Path)
+	// EnableDotGitCommonDir lets a linked worktree find the refs and objects
+	// held by its main repository.
+	r, err := git.PlainOpenWithOptions(repo.Path, &git.PlainOpenOptions{EnableDotGitCommonDir: true})
 	if err != nil {
 		slog.Error("Failed to open git repository",
 			"repository", repo.Name,
@@ -169,7 +172,11 @@ func (gc *GitCollector) collectRepositoryMetrics(ctx context.Context, repo confi
 
 	// Get last commit timestamp
 	lastCommitTime, err := gc.getLastCommitTimestamp(r)
-	if err != nil {
+
+	switch {
+	case errors.Is(err, plumbing.ErrReferenceNotFound):
+		slog.Debug("Repository has no commits yet", "repository", repo.Name)
+	case err != nil:
 		slog.Error("Failed to get last commit timestamp",
 			"repository", repo.Name,
 			"error", err,
@@ -178,7 +185,7 @@ func (gc *GitCollector) collectRepositoryMetrics(ctx context.Context, repo confi
 		if span != nil {
 			span.RecordError(err, attribute.String("operation", "get_last_commit"))
 		}
-	} else {
+	default:
 		gc.metrics.GitLastCommitTimestamp.With(prometheus.Labels{
 			"repository": repo.Name,
 		}).Set(float64(lastCommitTime.Unix()))
@@ -318,6 +325,16 @@ func (gc *GitCollector) getLastCommitTimestamp(r *git.Repository) (*time.Time, e
 
 func (gc *GitCollector) getCurrentBranch(r *git.Repository) (string, error) {
 	ref, err := r.Head()
+	if errors.Is(err, plumbing.ErrReferenceNotFound) {
+		// No commits yet: HEAD still names the branch.
+		head, headErr := r.Reference(plumbing.HEAD, false)
+		if headErr != nil {
+			return "", fmt.Errorf("failed to read HEAD: %w", headErr)
+		}
+
+		return head.Target().Short(), nil
+	}
+
 	if err != nil {
 		return "", fmt.Errorf("failed to get HEAD: %w", err)
 	}
@@ -360,8 +377,30 @@ func (gc *GitCollector) isDirty(ctx context.Context, repoPath string) (bool, err
 	return len(out) > 0, nil
 }
 
-func (gc *GitCollector) isRebaseInProgress(repoPath string) bool {
+// resolveGitDir returns the repository's git directory. In linked worktrees and
+// submodules .git is a file naming it.
+func resolveGitDir(repoPath string) string {
 	gitDir := filepath.Join(repoPath, ".git")
+
+	content, err := os.ReadFile(gitDir) //#nosec G304
+	if err != nil {
+		return gitDir
+	}
+
+	target, found := strings.CutPrefix(strings.TrimSpace(string(content)), "gitdir: ")
+	if !found {
+		return gitDir
+	}
+
+	if filepath.IsAbs(target) {
+		return target
+	}
+
+	return filepath.Join(repoPath, target)
+}
+
+func (gc *GitCollector) isRebaseInProgress(repoPath string) bool {
+	gitDir := resolveGitDir(repoPath)
 	rebaseDir := filepath.Join(gitDir, "rebase-apply")
 	rebaseMergeDir := filepath.Join(gitDir, "rebase-merge")
 
@@ -378,7 +417,7 @@ func (gc *GitCollector) isRebaseInProgress(repoPath string) bool {
 }
 
 func (gc *GitCollector) isMergeInProgress(repoPath string) bool {
-	gitDir := filepath.Join(repoPath, ".git")
+	gitDir := resolveGitDir(repoPath)
 	mergeHead := filepath.Join(gitDir, "MERGE_HEAD")
 
 	// Check for MERGE_HEAD file
@@ -390,7 +429,7 @@ func (gc *GitCollector) isMergeInProgress(repoPath string) bool {
 }
 
 func (gc *GitCollector) isCherryPickInProgress(repoPath string) bool {
-	gitDir := filepath.Join(repoPath, ".git")
+	gitDir := resolveGitDir(repoPath)
 	cherryPickHead := filepath.Join(gitDir, "CHERRY_PICK_HEAD")
 
 	// Check for CHERRY_PICK_HEAD file
