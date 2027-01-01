@@ -218,7 +218,7 @@ func (gc *GitCollector) collectRepositoryMetrics(ctx context.Context, repo confi
 	}
 
 	// Get ahead/behind counts relative to upstream
-	ahead, behind, err := gc.getAheadBehind(repo.Path)
+	ahead, behind, err := gc.getAheadBehind(ctx, repo.Path)
 	if err != nil {
 		slog.Debug("Failed to get ahead/behind counts (no upstream?)",
 			"repository", repo.Name,
@@ -466,8 +466,8 @@ func (gc *GitCollector) resetBranchMetrics(repoName string) {
 
 // getAheadBehind returns how many commits the current branch is ahead and behind its upstream.
 // Returns (0, 0, nil) when no upstream is configured.
-func (gc *GitCollector) getAheadBehind(repoPath string) (int, int, error) {
-	cmd := gitCommand(context.Background(), repoPath, "rev-list", "--left-right", "--count", "HEAD...@{u}")
+func (gc *GitCollector) getAheadBehind(ctx context.Context, repoPath string) (int, int, error) {
+	cmd := gitCommand(ctx, repoPath, "rev-list", "--left-right", "--count", "HEAD...@{u}")
 
 	out, err := cmd.Output()
 	if err != nil {
