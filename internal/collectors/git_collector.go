@@ -28,6 +28,7 @@ type GitCollector struct {
 	app          *app.App
 	done         chan struct{}
 	repositories []config.RepositoryConfig // Cached list of expanded repositories
+	discoveredAt time.Time                 // When the list was last expanded
 	lastBranch   map[string]string         // Last known branch per repository name
 }
 
@@ -42,18 +43,6 @@ func NewGitCollector(cfg *config.Config, metricsRegistry *metrics.GitRegistry, a
 }
 
 func (gc *GitCollector) Start(ctx context.Context) {
-	// Expand repositories once at startup and cache them
-	var err error
-
-	gc.repositories, err = gc.config.ExpandRepositories()
-	if err != nil {
-		slog.Error("Failed to expand repositories at startup", "error", err)
-		// Continue with empty list - will retry on next expansion
-		gc.repositories = []config.RepositoryConfig{}
-	} else {
-		slog.Info("Discovered repositories", "count", len(gc.repositories))
-	}
-
 	go gc.run(ctx)
 }
 
@@ -94,20 +83,11 @@ func (gc *GitCollector) collectMetrics(ctx context.Context) {
 		defer span.End()
 	}
 
-	// Use cached repositories (expanded at startup)
-	// If expansion failed at startup, try again
-	if len(gc.repositories) == 0 {
-		var err error
+	if err := gc.discoverRepositories(); err != nil {
+		slog.Error("Failed to expand repositories", "error", err)
 
-		gc.repositories, err = gc.config.ExpandRepositories()
-		if err != nil {
-			slog.Error("Failed to expand repositories", "error", err)
-
-			if span != nil {
-				span.RecordError(err, attribute.String("operation", "expand_repositories"))
-			}
-
-			return
+		if span != nil {
+			span.RecordError(err, attribute.String("operation", "expand_repositories"))
 		}
 	}
 
@@ -120,6 +100,58 @@ func (gc *GitCollector) collectMetrics(ctx context.Context) {
 			attribute.Int("repository_count", len(gc.repositories)),
 		)
 	}
+}
+
+// discoverInterval is how often to look for new and removed repositories.
+// Finding them walks every directory below the discovery paths, so it is not
+// done for each collection.
+const discoverInterval = 10 * time.Minute
+
+// discoverRepositories refreshes the list of repositories when it is due, and
+// removes the series of any that are gone. On an error the old list is kept.
+func (gc *GitCollector) discoverRepositories() error {
+	if len(gc.repositories) > 0 && time.Since(gc.discoveredAt) < discoverInterval {
+		return nil
+	}
+
+	repositories, err := gc.config.ExpandRepositories()
+	if err != nil {
+		return err
+	}
+
+	names := make(map[string]bool, len(repositories))
+	for _, repo := range repositories {
+		names[repo.Name] = true
+	}
+
+	for _, repo := range gc.repositories {
+		if !names[repo.Name] {
+			slog.Info("Repository is gone", "repository", repo.Name, "path", repo.Path)
+			gc.deleteRepositorySeries(repo.Name)
+		}
+	}
+
+	if len(repositories) != len(gc.repositories) {
+		slog.Info("Discovered repositories", "count", len(repositories))
+	}
+
+	gc.repositories = repositories
+	gc.discoveredAt = time.Now()
+
+	return nil
+}
+
+// deleteRepositorySeries removes every series of a repository.
+func (gc *GitCollector) deleteRepositorySeries(name string) {
+	for _, vec := range []*prometheus.GaugeVec{
+		gc.metrics.GitLastCommitTimestamp, gc.metrics.GitCurrentBranch, gc.metrics.GitAheadCount,
+		gc.metrics.GitBehindCount, gc.metrics.GitIsDirty, gc.metrics.GitRebaseInProgress,
+		gc.metrics.GitMergeInProgress, gc.metrics.GitCherryPickInProgress,
+	} {
+		vec.DeletePartialMatch(prometheus.Labels{"repository": name})
+	}
+
+	delete(gc.lastBranch, name)
 }
 
 func (gc *GitCollector) collectRepositoryMetrics(ctx context.Context, repo config.RepositoryConfig) {
@@ -148,6 +180,8 @@ func (gc *GitCollector) collectRepositoryMetrics(ctx context.Context, repo confi
 		if span != nil {
 			span.RecordError(err, attribute.String("operation", "stat_path"))
 		}
+
+		gc.deleteRepositorySeries(repo.Name)
 
 		return
 	}
