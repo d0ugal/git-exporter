@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.57](https://github.com/d0ugal/git-exporter/compare/v0.3.56...v0.3.57) (2027-01-01)
+
+
+### Bug Fixes
+
+* handle repositories with no commits and linked worktrees ([8b4b3e9](https://github.com/d0ugal/git-exporter/commit/8b4b3e973a5a5a8368c4f0f213e4cc02278c6aa5))
+* update module github.com/gin-contrib/sse to v1.3.0 ([#791](https://github.com/d0ugal/git-exporter/issues/791)) ([ef63e20](https://github.com/d0ugal/git-exporter/commit/ef63e20b9378d46006fe1e6d0a9675fac2266fc7))
+
 ## [0.3.56](https://github.com/d0ugal/git-exporter/compare/v0.3.55...v0.3.56) (2026-12-30)
 
 
