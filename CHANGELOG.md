@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.58](https://github.com/d0ugal/git-exporter/compare/v0.3.57...v0.3.58) (2027-01-01)
+
+
+### Bug Fixes
+
+* do not run commands from a repository's own configuration ([138fa6b](https://github.com/d0ugal/git-exporter/commit/138fa6bc93761180475b4cdfa992e67c73b26bbf))
+* notice repositories that are added or removed ([95d4ac7](https://github.com/d0ugal/git-exporter/commit/95d4ac7400ef5666048e946718658534d69eeb45))
+* update module github.com/d0ugal/promexporter to v1.14.81 ([#797](https://github.com/d0ugal/git-exporter/issues/797)) ([01a7120](https://github.com/d0ugal/git-exporter/commit/01a71201081ae7b7947114c1c32c4c15d909d3c7))
+
 ## [0.3.57](https://github.com/d0ugal/git-exporter/compare/v0.3.56...v0.3.57) (2027-01-01)
 
 
