@@ -354,14 +354,27 @@ func (gc *GitCollector) getCurrentBranch(r *git.Repository) (string, error) {
 	return branchName, nil
 }
 
+// gitCommand builds a git command for looking at a repository. The repository's
+// own configuration may name programs for git to run, so the ones that a status
+// would start are switched off.
+func gitCommand(ctx context.Context, repoPath string, args ...string) *exec.Cmd {
+	options := []string{
+		// Keeps status from writing to the index, so that it does not contend
+		// with other git processes using the repository.
+		"--no-optional-locks",
+		"-c", "core.fsmonitor=false",
+		"-c", "core.hooksPath=/dev/null",
+		"-C", repoPath,
+	}
+
+	return exec.CommandContext(ctx, "git", append(options, args...)...) //#nosec G204
+}
+
 // isDirty reports whether the repository has uncommitted or untracked changes.
 // It shells out to git rather than using go-git's Worktree.Status, which also
 // walks ignored directories and can use hundreds of MiB on large worktrees.
 func (gc *GitCollector) isDirty(ctx context.Context, repoPath string) (bool, error) {
-	// --no-optional-locks stops status from writing to the index, so it does not
-	// contend with other git processes using the repository.
-	cmd := exec.CommandContext(ctx, "git", "--no-optional-locks", "-C", repoPath, //#nosec G204
-		"status", "--porcelain", "--untracked-files=normal")
+	cmd := gitCommand(ctx, repoPath, "status", "--porcelain", "--untracked-files=normal")
 
 	out, err := cmd.Output()
 	if err != nil {
@@ -454,7 +467,7 @@ func (gc *GitCollector) resetBranchMetrics(repoName string) {
 // getAheadBehind returns how many commits the current branch is ahead and behind its upstream.
 // Returns (0, 0, nil) when no upstream is configured.
 func (gc *GitCollector) getAheadBehind(repoPath string) (int, int, error) {
-	cmd := exec.Command("git", "-C", repoPath, "rev-list", "--left-right", "--count", "HEAD...@{u}") //#nosec G204
+	cmd := gitCommand(context.Background(), repoPath, "rev-list", "--left-right", "--count", "HEAD...@{u}")
 
 	out, err := cmd.Output()
 	if err != nil {
