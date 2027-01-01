@@ -27,7 +27,7 @@ func TestRepositoryConfigCommandsAreNotRun(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if _, _, err := gc.getAheadBehind(dir); err != nil {
+	if _, _, err := gc.getAheadBehind(context.Background(), dir); err != nil {
 		t.Log("no upstream:", err)
 	}
 
